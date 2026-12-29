@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: chess-arena
+    runtime: node
+    plan: starter
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/me
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: DB_PATH
+        value: /var/data/chess.sqlite
+    disk:
+      name: chess-arena-data
+      mountPath: /var/data
+      sizeGB: 1
